@@ -1,1 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Inventory Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
 
+<div class="topbar">
+  <div class="brand">
+    <div class="brand-icon">📦</div>
+    <span>AI Inventory Dashboard</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <span class="badge-live">● Live</span>
+    <button class="btn" id="openAddBtn">+ Add Item</button>
+  </div>
+</div>
+
+<div class="main">
+  <div id="errorBanner" class="banner-error"></div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card kpi-accent">
+      <div class="kpi-label">Total Products</div>
+      <div class="kpi-value" id="kpiTotal">–</div>
+    </div>
+    <div class="kpi-card kpi-danger">
+      <div class="kpi-label">Out of Stock</div>
+      <div class="kpi-value" id="kpiOut">–</div>
+    </div>
+    <div class="kpi-card kpi-warning">
+      <div class="kpi-label">Low Stock</div>
+      <div class="kpi-value" id="kpiLow">–</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Inventory Value</div>
+      <div class="kpi-value" id="kpiValue">–</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Products</div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th><th>Category</th><th>SKU</th><th>Stock</th>
+          <th>Price</th><th>Status</th><th></th>
+        </tr>
+      </thead>
+      <tbody id="productsBody"></tbody>
+    </table>
+    <div id="productsEmpty" class="empty" style="display:none;">No products yet — click "+ Add Item" to create one.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-title">🤖 Ask the AI Assistant</div></div>
+    <div class="chat-box">
+      <div class="chat-log" id="chatLog"></div>
+      <div class="chat-input-row">
+        <input type="text" id="chatInput" placeholder="e.g. What items are low on stock?">
+        <button class="btn" id="chatSendBtn">Ask</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-title">Recent Activity</div></div>
+    <div id="historyList"></div>
+    <div id="historyEmpty" class="empty" style="display:none;">No activity yet.</div>
+  </div>
+</div>
+
+<!-- Add/Edit Product Modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <h3 id="modalTitle">Add Product</h3>
+    <form id="productForm">
+      <input type="hidden" id="productId">
+      <div class="field"><label>Name</label><input type="text" id="fName" required></div>
+      <div class="field"><label>Category</label><input type="text" id="fCategory" required></div>
+      <div class="field"><label>SKU</label><input type="text" id="fSku" required></div>
+      <div class="field"><label>Stock</label><input type="number" id="fStock" min="0" value="0"></div>
+      <div class="field"><label>Minimum Stock</label><input type="number" id="fMin" min="0" value="0"></div>
+      <div class="field"><label>Maximum Stock</label><input type="number" id="fMax" min="0" value="0"></div>
+      <div class="field"><label>Price</label><input type="number" id="fPrice" min="0" step="0.01" value="0"></div>
+      <div class="field"><label>Monthly Sales</label><input type="number" id="fSales" min="0" value="0"></div>
+      <div class="field"><label>Supplier</label><input type="text" id="fSupplier"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="cancelModalBtn">Cancel</button>
+        <button type="submit" class="btn">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
